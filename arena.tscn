@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://cxb7vjry3kbe6"]
+
+[ext_resource type="PackedScene" uid="uid://np2rl0xke4u8" path="res://Fighter.tscn" id="1_ubfh8"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tmn0o"]
+size = Vector3(30, 1, 10)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y7eyp"]
+size = Vector3(30, 1, 10)
+
+[node name="Arena" type="Node3D" unique_id=1666822494]
+
+[node name="PitchFloor" type="StaticBody3D" parent="." unique_id=2063643243]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PitchFloor" unique_id=669931158]
+shape = SubResource("BoxShape3D_tmn0o")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="PitchFloor" unique_id=487954786]
+mesh = SubResource("BoxMesh_y7eyp")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1502949050]
+transform = Transform3D(0.9998565, -0.016948147, 0, 0.011158978, 0.65832424, 0.7526519, -0.012756051, -0.7525436, 0.6584188, 0, 0, 0)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=2108975269]
+transform = Transform3D(1, 0, 0, 0, 0.9848077, 0.17364818, 0, -0.17364818, 0.9848077, 0, 2.5, 9)
+
+[node name="Fighter" parent="." unique_id=1956652357 instance=ExtResource("1_ubfh8")]
+transform = Transform3D(0.073580734, 0, 0.9972893, 0, 1, 0, -0.9972893, 0, 0.073580734, -2.727569, 0.50324607, -0.014437199)
+up_direction = Vector3(-0.9944982, 0.104753815, 0)
